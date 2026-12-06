@@ -23,6 +23,26 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Phone login setup
+
+The login page uses Firebase Phone Authentication and sends SMS codes to Indian mobile numbers (`+91`).
+
+1. Create a Firebase project and register a web app.
+2. In Firebase Console, enable **Authentication → Sign-in method → Phone**.
+3. Add each deployed site hostname under **Authentication → Settings → Authorized domains** and allow India in the SMS region policy.
+4. Copy the web app configuration into `frontend/.env.local` for local development and add the same variables to your Vercel or Netlify project’s environment variables:
+
+   ```text
+   NEXT_PUBLIC_FIREBASE_API_KEY=
+   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
+   NEXT_PUBLIC_FIREBASE_PROJECT_ID=
+   NEXT_PUBLIC_FIREBASE_APP_ID=
+   ```
+
+5. Redeploy after setting the production variables.
+
+Firebase creates or signs in the account after the SMS code is verified. Company/driver profiles and role-based permissions are not currently implemented.
+
 ## Available scripts
 
 | Command | Purpose |
