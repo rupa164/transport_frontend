@@ -29,7 +29,7 @@ The login page submits a four-digit access code to the backend at `/api/login`. 
 
 For local development, run `npm run dev` from the repository root or `frontend/`; both start the frontend (`localhost:3000`) and backend (`localhost:4000`). The backend accepts `1234` by default; set `LOGIN_CODE` in the backend environment to change it.
 
-For production, set `BACKEND_API_URL` in the frontend deployment to the backend origin, set `LOGIN_CODE` in the backend deployment, and set `ADMIN_SESSION_SECRET` in the frontend deployment to a private value of at least 32 characters. Redeploy both services after changing environment variables.
+For production, the frontend defaults to the `transport-backend-sigma.vercel.app` backend; set `BACKEND_API_URL` only if you use a different backend domain. Set `LOGIN_CODE` in the backend deployment and `ADMIN_SESSION_SECRET` in the frontend deployment to a private value of at least 32 characters. Redeploy after changing environment variables.
 
 This shared access-code login does not implement separate company/driver accounts or role-based permissions.
 

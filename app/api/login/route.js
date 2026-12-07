@@ -13,10 +13,9 @@ export async function POST(request) {
   }
 
   const backendApiUrl = process.env.BACKEND_API_URL
-    || (process.env.NODE_ENV === "production" ? "" : "http://localhost:4000");
-  if (!backendApiUrl) {
-    return Response.json({ error: "The backend login service is not configured." }, { status: 503 });
-  }
+    || (process.env.NODE_ENV === "production"
+      ? "https://transport-backend-sigma.vercel.app"
+      : "http://localhost:4000");
 
   if (!adminSession.isSessionConfigured()) {
     return Response.json({ error: "Admin login is not configured on this server." }, { status: 500 });
