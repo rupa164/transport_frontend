@@ -23,25 +23,15 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Phone login setup
+## Login setup
 
-The login page uses Firebase Phone Authentication and sends SMS codes to Indian mobile numbers (`+91`).
+The login page submits a four-digit access code to the backend at `/api/login`. The frontend API route proxies the request to the backend and creates the admin session cookie after a successful response.
 
-1. Create a Firebase project and register a web app.
-2. In Firebase Console, enable **Authentication → Sign-in method → Phone**.
-3. Add each deployed site hostname under **Authentication → Settings → Authorized domains** and allow India in the SMS region policy.
-4. Copy the web app configuration into `frontend/.env.local` for local development and add the same variables to your Vercel or Netlify project’s environment variables:
+For local development, run `npm run dev` from the repository root or `frontend/`; both start the frontend (`localhost:3000`) and backend (`localhost:4000`). The backend accepts `1234` by default; set `LOGIN_CODE` in the backend environment to change it.
 
-   ```text
-   NEXT_PUBLIC_FIREBASE_API_KEY=
-   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
-   NEXT_PUBLIC_FIREBASE_PROJECT_ID=
-   NEXT_PUBLIC_FIREBASE_APP_ID=
-   ```
+For production, set `BACKEND_API_URL` in the frontend deployment to the backend origin, set `LOGIN_CODE` in the backend deployment, and set `ADMIN_SESSION_SECRET` in the frontend deployment to a private value of at least 32 characters. Redeploy both services after changing environment variables.
 
-5. Redeploy after setting the production variables.
-
-Firebase creates or signs in the account after the SMS code is verified. Company/driver profiles and role-based permissions are not currently implemented.
+This shared access-code login does not implement separate company/driver accounts or role-based permissions.
 
 ## Available scripts
 

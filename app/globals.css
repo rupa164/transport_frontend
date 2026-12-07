@@ -181,9 +181,6 @@ figcaption{display:flex;gap:14px;align-items:center;font-size:20px}
 .login-box{background:var(--blue);width:min(874px,90%);margin:30px auto 0;padding:50px 0 80px;color:#fff}
 .login-box h2{font:400 38px var(--sans);margin-bottom:30px}
 .login-box input{width:min(566px,85%);padding:14px;background:#2b4a8f;border:1px solid #5d6ea3;color:#fff;border-radius:4px;font-size:18px}
-.login-phone-control{display:flex;align-items:stretch;width:min(566px,85%);margin:0 auto}
-.login-phone-control span{display:flex;align-items:center;padding:0 14px;background:#1c3a8a;border:1px solid #5d6ea3;border-right:0;border-radius:4px 0 0 4px;color:#fff}
-.login-box .login-phone-control input{width:100%;border-radius:0 4px 4px 0}
 .login-phone-label{display:block;margin-bottom:8px}
 .login-box small{display:block;font:12px var(--serif);margin:26px 0 30px;color:#cfd8f0}
 .login-box .btn{padding:10px 22px;border:0;border-radius:4px;background:var(--purple);color:#fff;font-size:14px;cursor:pointer}
