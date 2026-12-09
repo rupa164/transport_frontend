@@ -4,7 +4,7 @@ TruckLink is a Next.js App Router website for connecting freight drivers and com
 
 ## Requirements
 
-- Node.js 18.17 or newer
+- Node.js 18.18 or newer (Node.js 20 or newer is recommended)
 - npm
 
 ## Getting started
@@ -27,11 +27,11 @@ Open [http://localhost:3000](http://localhost:3000).
 
 The login page submits a four-digit access code to the backend at `/api/login`. The frontend API route proxies the request to the backend and creates the admin session cookie after a successful response.
 
-For local development, run `npm run dev` from the repository root or `frontend/`; both start the frontend (`localhost:3000`) and backend (`localhost:4000`). The backend accepts `1234` by default; set `LOGIN_CODE` in the backend environment to change it.
+For local development, run `npm run dev` from the repository root or `frontend/`; both start the frontend (`localhost:3000`) and backend (`localhost:4000`). The backend accepts `1234` as a development-only default; set `LOGIN_CODE` in the backend environment to change it.
 
-For production, the frontend defaults to the `transport-backend-sigma.vercel.app` backend; set `BACKEND_API_URL` only if you use a different backend domain. Set `LOGIN_CODE` in the backend deployment and `ADMIN_SESSION_SECRET` in the frontend deployment to a private value of at least 32 characters. Redeploy after changing environment variables.
+For production, configure `LOGIN_CODE` in the backend deployment and `ADMIN_SESSION_SECRET` in the frontend deployment to private values; the session secret must be at least 32 characters. Set `FRONTEND_ORIGIN` in the backend to the exact public frontend origin. The frontend defaults to the `transport-backend-sigma.vercel.app` backend; set `BACKEND_API_URL` if you use a different backend domain. Redeploy after changing environment variables.
 
-This shared access-code login does not implement separate company/driver accounts or role-based permissions.
+Production login fails closed if `LOGIN_CODE` is missing. This shared access-code login does not implement separate company/driver accounts, role-based permissions, or persistent rate limiting, so use it only where those limitations are acceptable.
 
 ## Available scripts
 
@@ -59,7 +59,7 @@ Static files in `public/` are served from the site root. For example, `public/he
 
 ## Technology
 
-- Next.js 14
+- Next.js 15.5
 - React 18
 - JavaScript
 # transport_frontend

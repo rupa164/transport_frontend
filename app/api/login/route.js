@@ -41,13 +41,16 @@ export async function POST(request) {
   }
 
   if (!backendResponse.ok) {
+    const error = backendResult && typeof backendResult.error === "string"
+      ? backendResult.error
+      : "Login failed.";
     return Response.json(
-      { error: backendResult.error || "Login failed." },
+      { error },
       { status: backendResponse.status }
     );
   }
 
-  if (backendResult.success !== true) {
+  if (!backendResult || typeof backendResult !== "object" || backendResult.success !== true) {
     return Response.json({ error: "The backend login service returned an invalid response." }, { status: 502 });
   }
 

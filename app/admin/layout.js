@@ -8,8 +8,9 @@ export const metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function AdminLayout({ children }) {
-  const token = cookies().get(adminSession.adminSessionCookieName)?.value;
+export default async function AdminLayout({ children }) {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(adminSession.adminSessionCookieName)?.value;
   if (!adminSession.isValidAdminSession(token)) redirect("/login");
 
   return children;

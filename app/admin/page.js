@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const sections = [
@@ -19,6 +20,7 @@ function Icon({ name }) {
     star: <><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></>,
     mail: <><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></>,
     target: <><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3 12h7M14 12h7M12 14v7"/></>,
+    home: <><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></>,
   };
   return <svg viewBox="0 0 24 24" aria-hidden="true">{paths[name]}</svg>;
 }
@@ -186,6 +188,10 @@ export default function AdminPage() {
       <aside className="admin-side">
         <div className="admin-brand"><b>Admin Portal</b><span>Posts · Reviews · Fleet</span></div>
         <nav className="admin-nav" aria-label="Admin sections">
+          <Link className="admin-home-link" href="/">
+            <Icon name="home" />
+            <span>Back to website</span>
+          </Link>
           {sections.map((section) => (
             <button
               key={section.id}
